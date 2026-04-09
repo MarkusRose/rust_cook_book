@@ -254,16 +254,46 @@ fn _get_nth_word(in_string: &str, word_num: u32) -> &str {
     }
 }
 
-struct Person<'a> {
-    name: &'a str,
-    age: u64,
+#[derive(Debug)]
+struct Rectangle {
+    height: u64,
+    width: u64,
+}
+
+impl Rectangle {
+    fn area(&self) -> u64 {
+        self.height * self.width
+    }
+
+    fn can_hold(&self, rect: &Self) -> bool {
+        (self.width > rect.width) && (self.height > rect.height)
+    }
+
+    fn square(side: u64) -> Self {
+        Self {
+            height: side,
+            width: side,
+        }
+    }
 }
 
 fn main() {
-    let person1 = Person {
-        name: "My Name",
-        age: 50,
+    let rect = Rectangle {
+        height: 30,
+        width: 40,
     };
-
-    println!("{}, {}", person1.name, person1.age);
+    let rectangle_area: u64 = rect.area();
+    let rect2 = Rectangle {
+        height: 10,
+        width: 50,
+    };
+    let rect3 = Rectangle {
+        height: 10,
+        width: 20,
+    };
+    println!("{}", rectangle_area);
+    dbg!("{:#?}", &rect);
+    println!("rect can hold rect2? {}", rect.can_hold(&rect2));
+    println!("rect can hold rect3? {}", rect.can_hold(&rect3));
+    dbg!("{:#?}", Rectangle::square(25));
 }
